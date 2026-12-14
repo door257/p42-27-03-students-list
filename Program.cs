@@ -5,25 +5,31 @@ class Program
     // Добавьте студенту s все оценки из массива scores.
     // Используйте метод s.AddScore(...). Проверять диапазон 0–100 не нужно:
     // это уже делает класс Student (неверные оценки он не примет).
-    static void AddScores(Student s, int[] scores)
+static void AddScores(Student s, int[] scores)
+{
+    foreach (int score in scores)
     {
-        // TODO: напишите решение здесь
+        s.AddScore(score);
+    }
+}
+
+static string FormatLine(int number, Student s)
+{
+    if (!s.HasScores)
+    {
+        return $"{number}. {s.Name}: нет оценок";
     }
 
-    // Верните строку списка: "<номер>. <имя>: <средний балл, округлённый до 0,1>".
-    // Если у студента нет оценок: "<номер>. <имя>: нет оценок".
-    // Пример: FormatLine(1, студент Сериков Дамир с оценками 72, 65, 80) → "1. Сериков Дамир: 72,3"
-    static string FormatLine(int number, Student s)
-    {
-        // TODO: напишите решение здесь
-        return "";
-    }
+    return $"{number}. {s.Name}: {Math.Round(s.Average, 1)}";
+}
 
-    // Выведите весь список группы: по одной строке FormatLine на студента, нумерация с 1.
-    static void PrintList(Student[] group)
+static void PrintList(Student[] group)
+{
+    for (int i = 0; i < group.Length; i++)
     {
-        // TODO: напишите решение здесь
+        Console.WriteLine(FormatLine(i + 1, group[i]));
     }
+}
 
     static void Main()
     {
